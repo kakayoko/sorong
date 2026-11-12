@@ -1,0 +1,6 @@
+{
+  "name": "visitsorong.com - Jelajah & Tour Kota Sorong",
+  "description": "Platform resmi tour travel & pemandu lokal Kota Sorong, Papua Barat Daya. Paket Bird Watching Malasigi, Wisata Kepulauan Doom & Um, Pantai Kasuari, City Tour, dan Jasa Teman Jalan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
