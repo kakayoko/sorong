@@ -13,8 +13,8 @@ export const AboutUsSection: React.FC<AboutUsProps> = ({ lang }) => {
 
   const waGuideUrl = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
     lang === 'id'
-      ? 'Halo tim visitsorong.com, saya ingin konsultasi perjalanan dan kenalan dengan guide lokal sebelum booking.'
-      : 'Hello visitsorong.com team, I would like to consult and chat with the local guide team before booking.'
+      ? 'Halo tim travelerspapua.com, saya ingin konsultasi perjalanan dan kenalan dengan guide lokal sebelum booking.'
+      : 'Hello travelerspapua.com team, I would like to consult and chat with the local guide team before booking.'
   )}`;
 
   return (
@@ -24,7 +24,7 @@ export const AboutUsSection: React.FC<AboutUsProps> = ({ lang }) => {
         <div className="bg-gradient-to-r from-teal-950/60 via-slate-900 to-slate-950 border border-teal-500/20 rounded-2xl p-6 sm:p-10 mb-16 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="max-w-2xl">
             <span className="text-xs font-semibold text-teal-400 uppercase tracking-wider block mb-2">
-              visitsorong.com · Local Hospitality Pledge
+              travelerspapua.com · Local Hospitality Pledge
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white font-['Outfit'] leading-snug">
               {t.aboutUs.quote}
@@ -55,12 +55,12 @@ export const AboutUsSection: React.FC<AboutUsProps> = ({ lang }) => {
             <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-1.5 shadow-lg overflow-hidden border border-slate-700 mb-2.5">
               <img
                 src="/assets/aistudio/Gemini_Generated_Image_4hjvmh4hjvmh4hjv_e947e3ce.jpg"
-                alt="Logo Resmi visitsorong.com"
+                alt="Logo Resmi travelerspapua.com"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
-            <span className="text-xs font-bold text-white tracking-tight">visitsorong.com</span>
+            <span className="text-xs font-bold text-white tracking-tight">travelerspapua.com</span>
             <span className="text-[10px] text-teal-400 uppercase tracking-wider font-semibold">Official Emblem</span>
           </div>
         </div>

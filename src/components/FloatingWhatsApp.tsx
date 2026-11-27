@@ -10,8 +10,8 @@ interface FloatingWhatsAppProps {
 export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ lang }) => {
   const waUrl = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
     lang === 'id'
-      ? 'Halo visitsorong.com, saya ingin konsultasi paket wisata & info Kota Sorong.'
-      : 'Hello visitsorong.com, I would like to consult about tours and Sorong travel info.'
+      ? 'Halo travelerspapua.com, saya ingin konsultasi paket wisata & info Kota Sorong.'
+      : 'Hello travelerspapua.com, I would like to consult about tours and Sorong travel info.'
   )}`;
 
   return (

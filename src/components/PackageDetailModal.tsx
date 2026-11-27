@@ -8,7 +8,6 @@ import {
   Check,
   MessageCircle,
   FileText,
-  Calculator,
   Info,
   MapPin,
   Sparkles,
@@ -21,7 +20,6 @@ interface PackageDetailModalProps {
   onClose: () => void;
   lang: Language;
   onOpenCityTourDoc: () => void;
-  onOpenCalculator: () => void;
 }
 
 export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
@@ -30,7 +28,6 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
   onClose,
   lang,
   onOpenCityTourDoc,
-  onOpenCalculator,
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -90,7 +87,7 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
           <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <span className="text-xs font-semibold text-teal-400 uppercase tracking-wider block mb-1">
-                visitsorong.com · {packageItem.category.toUpperCase()}
+                travelerspapua.com · {packageItem.category.toUpperCase()}
               </span>
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight font-['Outfit']">
                 {packageItem.title[lang]}
@@ -208,17 +205,6 @@ export const PackageDetailModal: React.FC<PackageDetailModalProps> = ({
                 <span>{t.cityTourDoc.buttonRead}</span>
               </button>
             )}
-
-            <button
-              onClick={() => {
-                onClose();
-                onOpenCalculator();
-              }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg text-slate-300 hover:text-white bg-slate-900 border border-slate-700 hover:border-slate-600 transition-colors"
-            >
-              <Calculator className="w-4 h-4 text-teal-400" />
-              <span>{lang === 'id' ? 'Simulasi Biaya' : 'Cost Estimator'}</span>
-            </button>
           </div>
 
           <div className="flex items-center gap-3">

@@ -1,21 +1,20 @@
 import React from 'react';
 import { Language } from '../types';
 import { translations, WHATSAPP_INTL } from '../data/translations';
-import { ShieldCheck, HeartHandshake, MapPin, Compass, ArrowRight, UserCheck, MessageCircle } from 'lucide-react';
+import { ShieldCheck, HeartHandshake, MapPin, Compass, ArrowRight, MessageCircle } from 'lucide-react';
 
 interface HeroProps {
   lang: Language;
   onSelectCategory: (category: string) => void;
-  onOpenCalculator: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory, onOpenCalculator }) => {
+export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory }) => {
   const t = translations[lang];
 
   const waConsultUrl = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
     lang === 'id'
-      ? 'Halo visitsorong.com! Saya sedang merencanakan trip ke Sorong tapi masih bingung mau ke mana dan butuh info/teman jalan. Bisa dibantu rekomendasi?'
-      : 'Hello visitsorong.com! I am planning a trip to Sorong but unsure where to go and need info or a local buddy. Can you advise?'
+      ? 'Halo travelerspapua.com! Saya sedang merencanakan trip ke Sorong dan butuh info serta rekomendasi wisata. Bisa dibantu?'
+      : 'Hello travelerspapua.com! I am planning a trip to Sorong and need travel info and recommendations. Can you advise?'
   )}`;
 
   return (
@@ -65,14 +64,6 @@ export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory, onOpenCalcul
           </a>
 
           <a
-            href="#teman-jalan"
-            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition-colors whitespace-nowrap font-medium"
-          >
-            <UserCheck className="w-4 h-4 text-slate-950" />
-            <span>{t.hero.ctaTemanJalan}</span>
-          </a>
-
-          <a
             href={waConsultUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -85,45 +76,25 @@ export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory, onOpenCalcul
 
         {/* Quick Problem-Solver Interactive Strip */}
         <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-5 sm:p-6 mb-12 shadow-xl backdrop-blur-sm">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-teal-400 uppercase tracking-wider">
-                <Compass className="w-4 h-4" />
-                <span>{t.quickPlanner.title}</span>
-              </div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                {t.quickPlanner.subtitle}
-              </p>
+          <div className="mb-4 pb-3 border-b border-slate-800">
+            <div className="flex items-center gap-2 text-xs font-semibold text-teal-400 uppercase tracking-wider">
+              <Compass className="w-4 h-4" />
+              <span>{t.quickPlanner.title}</span>
             </div>
-            <button
-              onClick={onOpenCalculator}
-              className="self-start md:self-auto text-xs font-medium text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-4"
-            >
-              {lang === 'id' ? 'Buka Kalkulator Estimasi Biaya' : 'Open Trip Cost Estimator'} →
-            </button>
+            <p className="text-xs text-slate-400 mt-0.5">
+              {t.quickPlanner.subtitle}
+            </p>
           </div>
 
           {/* Quick Filter Buttons */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-            <a
-              href="#teman-jalan"
-              className="p-3 rounded-lg border border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/15 text-left transition-all group"
-            >
-              <span className="block text-xs font-bold text-amber-300 group-hover:text-amber-200">
-                1. Solo / Kesepian?
-              </span>
-              <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
-                {t.quickPlanner.optSolo}
-              </span>
-            </a>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <a
               href="#paket-wisata"
               onClick={() => onSelectCategory('nature')}
               className="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50 hover:bg-slate-800/80 text-left transition-all group"
             >
               <span className="block text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                2. Hutan Malasigi
+                1. Watching Bird
               </span>
               <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
                 {t.quickPlanner.optNature}
@@ -136,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory, onOpenCalcul
               className="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50 hover:bg-slate-800/80 text-left transition-all group"
             >
               <span className="block text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                3. Doom & Um
+                2. Sorong Kepulauan / Hopping Island
               </span>
               <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
                 {t.quickPlanner.optIsland}
@@ -149,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory, onOpenCalcul
               className="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50 hover:bg-slate-800/80 text-left transition-all group"
             >
               <span className="block text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                4. Pantai & Drone
+                3. Pantai dan Nongkrong
               </span>
               <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
                 {t.quickPlanner.optBeach}
@@ -162,22 +133,10 @@ export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory, onOpenCalcul
               className="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50 hover:bg-slate-800/80 text-left transition-all group"
             >
               <span className="block text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                5. City Tour Doc
+                4. City Tour Sorong + Dokumentasi
               </span>
               <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
                 {t.quickPlanner.optCity}
-              </span>
-            </a>
-
-            <a
-              href="#rental-mobil"
-              className="p-3 rounded-lg border border-teal-500/30 bg-teal-500/10 hover:border-teal-400 text-left transition-all group col-span-2 sm:col-span-1"
-            >
-              <span className="block text-xs font-bold text-teal-300 group-hover:text-teal-200">
-                6. Rental Mobil & Car
-              </span>
-              <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
-                {lang === 'id' ? 'Armada City Tour & Bandara' : 'City Tour Fleet & Transfers'}
               </span>
             </a>
           </div>

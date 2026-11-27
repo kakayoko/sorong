@@ -54,8 +54,8 @@ export const RecommendationsSection: React.FC<RecommendationsSectionProps> = ({ 
   const getWAInquiryUrl = (item: RecommendationItem) => {
     const text = encodeURIComponent(
       lang === 'id'
-        ? `Halo visitsorong.com, saya ingin tanya info dan rekomendasi rute ke: ${item.name.id}. Bisakah diantar / ditemani oleh Teman Jalan?`
-        : `Hello visitsorong.com, I would like to inquire about visiting: ${item.name.en}. Can a Teman Jalan buddy guide me there?`
+        ? `Halo travelerspapua.com, saya ingin tanya info dan rekomendasi rute ke: ${item.name.id}. Bisakah dibantu atur transport / pemandu ke sana?`
+        : `Hello travelerspapua.com, I would like to inquire about visiting: ${item.name.en}. Can a local guide assist with transport there?`
     );
     return `https://wa.me/${WHATSAPP_INTL}?text=${text}`;
   };
@@ -240,7 +240,7 @@ export const RecommendationsSection: React.FC<RecommendationsSectionProps> = ({ 
                   {/* Card Bottom CTA */}
                   <div className="mt-4 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
                     <span className="text-[10px] text-slate-500">
-                      {lang === 'id' ? 'Butuh pemandu?' : 'Need a buddy?'}
+                      {lang === 'id' ? 'Butuh rute/transport?' : 'Need a local guide?'}
                     </span>
                     <a
                       href={getWAInquiryUrl(item)}
@@ -249,7 +249,7 @@ export const RecommendationsSection: React.FC<RecommendationsSectionProps> = ({ 
                       className="inline-flex items-center gap-1 font-medium text-teal-400 hover:text-teal-300 transition-colors text-xs"
                     >
                       <MessageCircle className="w-3 h-3" />
-                      <span>{lang === 'id' ? 'Ajak Teman Jalan' : 'Ask Buddy on WA'}</span>
+                      <span>{lang === 'id' ? 'Tanya Pemandu via WA' : 'Ask Guide on WA'}</span>
                     </a>
                   </div>
                 </div>

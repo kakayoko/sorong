@@ -40,7 +40,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang }) => {
         {/* Header */}
         <div className="max-w-3xl mb-8">
           <div className="text-xs font-semibold text-teal-400 uppercase tracking-wider mb-2">
-            Real Travel & Companion Documentation
+            Real Travel & Tour Documentation
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-['Outfit']">
             {t.gallery.title}
@@ -93,14 +93,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang }) => {
             {t.gallery.beach}
           </button>
           <button
-            onClick={() => handleSelectCategory('teman_jalan')}
+            onClick={() => handleSelectCategory('city')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-              selectedCategory === 'teman_jalan'
-                ? 'bg-amber-500 text-slate-950 font-semibold shadow-sm'
+              selectedCategory === 'city'
+                ? 'bg-teal-600 text-white shadow-sm'
                 : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
             }`}
           >
-            {t.gallery.temanJalan}
+            {t.gallery.city}
           </button>
         </div>
 

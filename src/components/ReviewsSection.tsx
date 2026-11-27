@@ -23,7 +23,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
   // Load reviews from localStorage or fallback to initialReviews
   const [reviews, setReviews] = useState<ReviewItem[]>(() => {
     try {
-      const saved = localStorage.getItem('visitsorong_reviews');
+      const saved = localStorage.getItem('travelerspapua_reviews');
       if (saved) {
         return JSON.parse(saved);
       }
@@ -38,15 +38,32 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
   const [formData, setFormData] = useState({
     name: '',
     origin: '',
-    packageTaken: 'Jasa Teman Jalan (150rb/Hari)',
+    packageTaken: 'City Tour Sorong + Dokumentasi',
     rating: 5,
     comment: '',
   });
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
+    let active = true;
+    fetch('/api/reviews')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data && Array.isArray(data.reviews) && data.reviews.length > 0) {
+          setReviews(data.reviews);
+        }
+      })
+      .catch(() => {
+        // Keep local fallback when API is unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
     try {
-      localStorage.setItem('visitsorong_reviews', JSON.stringify(reviews));
+      localStorage.setItem('travelerspapua_reviews', JSON.stringify(reviews));
     } catch (e) {
       console.error(e);
     }
@@ -64,11 +81,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
     setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.comment.trim()) return;
 
-    const newRev: ReviewItem = {
+    const fallbackRev: ReviewItem = {
       id: `rev-${Date.now()}`,
       name: formData.name.trim(),
       origin: formData.origin.trim() || (lang === 'id' ? 'Wisatawan' : 'Traveler'),
@@ -83,7 +100,33 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
       avatarSeed: formData.name.trim(),
     };
 
-    setReviews([newRev, ...reviews]);
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          origin: formData.origin.trim(),
+          packageTaken: formData.packageTaken,
+          rating: formData.rating,
+          comment: formData.comment.trim(),
+          lang,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.reviews)) {
+          setReviews(data.reviews);
+        } else {
+          setReviews([data.review || fallbackRev, ...reviews]);
+        }
+      } else {
+        setReviews([fallbackRev, ...reviews]);
+      }
+    } catch {
+      setReviews([fallbackRev, ...reviews]);
+    }
+
     setCurrentIndex(0);
     setSubmitted(true);
     setTimeout(() => {
@@ -92,7 +135,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
       setFormData({
         name: '',
         origin: '',
-        packageTaken: 'Jasa Teman Jalan (150rb/Hari)',
+        packageTaken: 'City Tour Sorong + Dokumentasi',
         rating: 5,
         comment: '',
       });
@@ -307,17 +350,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
                       onChange={(e) => setFormData({ ...formData, packageTaken: e.target.value })}
                       className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:border-teal-500 focus:outline-none"
                     >
-                      <option value="Jasa Teman Jalan (150rb/Hari)">
-                        {lang === 'id' ? 'Jasa Teman Jalan (150rb/Hari)' : 'Teman Jalan Companion (IDR 150k/Day)'}
-                      </option>
-                      <option value="Antar Jemput Bandara - Hotel / Pelabuhan">
-                        {lang === 'id' ? 'Antar Jemput Bandara - Hotel / Pelabuhan' : 'Airport - Hotel / Port Transfer'}
-                      </option>
-                      <option value="City Tour Sorong (Mobil & Panduan)">
-                        {lang === 'id' ? 'City Tour Sorong (Mobil & Panduan)' : 'City Tour Sorong (Car & Guide)'}
-                      </option>
-                      <option value="Rental / Lepas Kunci">
-                        {lang === 'id' ? 'Rental / Lepas Kunci' : 'Self-Drive Car Rental'}
+                      <option value="City Tour Sorong + Dokumentasi">
+                        {lang === 'id' ? 'City Tour Sorong + Dokumentasi' : 'City Tour Sorong + Documentation'}
                       </option>
                       <option value="Watching Bird Kampung Malasigi (2H1M)">
                         {lang === 'id' ? 'Watching Bird Kampung Malasigi (2H1M)' : 'Malasigi Bird Watching (2D1N)'}

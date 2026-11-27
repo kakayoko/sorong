@@ -8,7 +8,7 @@ export interface TourPackage {
   priceUnit: { id: string; en: string };
   minPax?: number;
   duration: { id: string; en: string };
-  category: 'nature' | 'island' | 'beach' | 'city' | 'companion';
+  category: 'nature' | 'island' | 'beach' | 'city';
   image: string;
   highlights: { id: string[]; en: string[] };
   description: { id: string; en: string };
@@ -33,7 +33,7 @@ export interface RecommendationItem {
 export interface GalleryItem {
   id: string;
   title: { id: string; en: string };
-  category: 'birding' | 'island' | 'beach' | 'city' | 'teman_jalan';
+  category: 'birding' | 'island' | 'beach' | 'city';
   location: string;
   image: string;
   caption: { id: string; en: string };
@@ -58,17 +58,5 @@ export interface GuideMember {
   bio: { id: string; en: string };
   experienceYears: number;
   languages: string[];
-}
-
-export interface CarRentalFleet {
-  id: string;
-  name: string;
-  categoryName: { id: string; en: string };
-  capacity: string;
-  luggage: string;
-  transmission: { id: string; en: string };
-  idealFor: { id: string; en: string };
-  features: { id: string[]; en: string[] };
-  pricingNote: { id: string; en: string };
 }
 

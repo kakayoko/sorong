@@ -21,7 +21,6 @@ interface PackageListProps {
   selectedCategory: string;
   onSelectCategory: (category: string) => void;
   onOpenCityTourDoc: () => void;
-  onOpenCalculator: () => void;
 }
 
 export const PackageList: React.FC<PackageListProps> = ({
@@ -29,16 +28,15 @@ export const PackageList: React.FC<PackageListProps> = ({
   selectedCategory,
   onSelectCategory,
   onOpenCityTourDoc,
-  onOpenCalculator,
 }) => {
   const t = translations[lang];
   const [modalPackage, setModalPackage] = useState<TourPackage | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
-  // Filter packages based on selected category (excluding companion which has its own special section)
+  // Filter packages based on selected category
   const displayPackages = tourPackages.filter((pkg) => {
-    if (selectedCategory === 'all') return pkg.id !== 'teman-jalan';
-    return pkg.category === selectedCategory && pkg.id !== 'teman-jalan';
+    if (selectedCategory === 'all') return true;
+    return pkg.category === selectedCategory;
   });
 
   const handleOpenDetail = (pkg: TourPackage) => {
@@ -63,7 +61,7 @@ export const PackageList: React.FC<PackageListProps> = ({
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 text-xs font-semibold text-teal-400 uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>visitsorong.com · Spot & Paket Unggulan</span>
+              <span>travelerspapua.com · Spot & Paket Unggulan</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white font-['Outfit']">
               {t.packages.sectionTitle}
@@ -298,7 +296,6 @@ export const PackageList: React.FC<PackageListProps> = ({
         onClose={() => setIsModalOpen(false)}
         lang={lang}
         onOpenCityTourDoc={onOpenCityTourDoc}
-        onOpenCalculator={onOpenCalculator}
       />
     </section>
   );

@@ -8,21 +8,18 @@ import { Language } from './types';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { PackageList } from './components/PackageList';
-import { TemanJalanSection } from './components/TemanJalanSection';
-import { CarRentalSection } from './components/CarRentalSection';
 import { RecommendationsSection } from './components/RecommendationsSection';
 import { GallerySection } from './components/GallerySection';
 import { ReviewsSection } from './components/ReviewsSection';
 import { AboutUsSection } from './components/AboutUsSection';
 import { CityTourModal } from './components/CityTourModal';
-import { TripCalculatorModal } from './components/TripCalculatorModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 
 export default function App() {
   const [lang, setLang] = useState<Language>(() => {
     try {
-      const saved = localStorage.getItem('visitsorong_lang');
+      const saved = localStorage.getItem('travelerspapua_lang');
       if (saved === 'id' || saved === 'en') return saved;
     } catch (e) {
       console.error(e);
@@ -32,11 +29,10 @@ export default function App() {
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [isCityTourModalOpen, setIsCityTourModalOpen] = useState<boolean>(false);
-  const [isCalculatorModalOpen, setIsCalculatorModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
     try {
-      localStorage.setItem('visitsorong_lang', lang);
+      localStorage.setItem('travelerspapua_lang', lang);
     } catch (e) {
       console.error(e);
     }
@@ -60,7 +56,6 @@ export default function App() {
       <Navbar
         lang={lang}
         onToggleLang={toggleLanguage}
-        onOpenCalculator={() => setIsCalculatorModalOpen(true)}
       />
 
       <main className="flex-1">
@@ -68,7 +63,6 @@ export default function App() {
         <Hero
           lang={lang}
           onSelectCategory={handleSelectCategory}
-          onOpenCalculator={() => setIsCalculatorModalOpen(true)}
         />
 
         {/* Featured Packages Section */}
@@ -77,14 +71,7 @@ export default function App() {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
           onOpenCityTourDoc={() => setIsCityTourModalOpen(true)}
-          onOpenCalculator={() => setIsCalculatorModalOpen(true)}
         />
-
-        {/* Dedicated Teman Jalan (Rp 150.000 / Hari) Section */}
-        <TemanJalanSection lang={lang} />
-
-        {/* Layanan Transportasi Car & Rental Mobil City Tour Sorong */}
-        <CarRentalSection lang={lang} />
 
         {/* Information & Recommended Spots in Sorong */}
         <RecommendationsSection lang={lang} />
@@ -109,13 +96,6 @@ export default function App() {
       <CityTourModal
         isOpen={isCityTourModalOpen}
         onClose={() => setIsCityTourModalOpen(false)}
-        lang={lang}
-      />
-
-      {/* Trip Estimator / Calculator Modal */}
-      <TripCalculatorModal
-        isOpen={isCalculatorModalOpen}
-        onClose={() => setIsCalculatorModalOpen(false)}
         lang={lang}
       />
     </div>

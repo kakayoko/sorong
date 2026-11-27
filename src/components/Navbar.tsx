@@ -1,22 +1,21 @@
 import React, { useState } from 'react';
 import { Language } from '../types';
 import { translations, WHATSAPP_INTL } from '../data/translations';
-import { MessageCircle, Menu, X, Compass, Globe } from 'lucide-react';
+import { MessageCircle, Menu, X, Globe } from 'lucide-react';
 
 interface NavbarProps {
   lang: Language;
   onToggleLang: () => void;
-  onOpenCalculator: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenCalculator }) => {
+export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const t = translations[lang];
 
   const waUrl = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
     lang === 'id'
-      ? 'Halo visitsorong.com, saya ingin konsultasi perjalanan dan paket wisata di Kota Sorong.'
-      : 'Hello visitsorong.com, I would like to consult regarding travel packages and tours in Sorong City.'
+      ? 'Halo travelerspapua.com, saya ingin konsultasi perjalanan dan paket wisata di Kota Sorong.'
+      : 'Hello travelerspapua.com, I would like to consult regarding travel packages and tours in Sorong City.'
   )}`;
 
   return (
@@ -28,14 +27,14 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenCalcul
             <div className="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shrink-0 shadow-sm border border-slate-700/80 group-hover:border-teal-400 transition-colors">
               <img
                 src="/assets/aistudio/Gemini_Generated_Image_4hjvmh4hjvmh4hjv_e947e3ce.jpg"
-                alt="Logo visitsorong.com"
+                alt="Logo travelerspapua.com"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold tracking-tight text-white font-['Outfit']">
-                visitsorong<span className="text-teal-400">.com</span>
+                travelerspapua<span className="text-teal-400">.com</span>
               </span>
             </div>
           </a>
@@ -44,12 +43,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenCalcul
           <nav className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300">
             <a href="#paket-wisata" className="hover:text-white transition-colors whitespace-nowrap">
               {t.nav.packages}
-            </a>
-            <a href="#teman-jalan" className="hover:text-amber-400 transition-colors whitespace-nowrap font-semibold">
-              {t.nav.temanJalan}
-            </a>
-            <a href="#rental-mobil" className="hover:text-teal-400 transition-colors whitespace-nowrap">
-              {t.nav.transport}
             </a>
             <a href="#rekomendasi" className="hover:text-white transition-colors whitespace-nowrap">
               {t.nav.recommendations}
@@ -67,14 +60,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenCalcul
 
           {/* Zone 3: Language Toggle & Primary Action */}
           <div className="flex items-center gap-3 shrink-0">
-            {/* Calculator Button */}
-            <button
-              onClick={onOpenCalculator}
-              className="hidden sm:inline-flex items-center text-xs font-medium px-3 py-1.5 rounded-md border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:border-slate-600 transition-colors whitespace-nowrap"
-            >
-              {lang === 'id' ? 'Hitung Biaya Trip' : 'Estimate Cost'}
-            </button>
-
             {/* Language Switcher */}
             <button
               onClick={onToggleLang}
@@ -121,20 +106,6 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenCalcul
               {t.nav.packages}
             </a>
             <a
-              href="#teman-jalan"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md bg-amber-500/10 text-amber-300 font-semibold hover:bg-amber-500/20"
-            >
-              {t.nav.temanJalan} (Rp 150.000/Hari)
-            </a>
-            <a
-              href="#rental-mobil"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 rounded-md text-teal-300 hover:bg-slate-800"
-            >
-              {t.nav.transport} (City Tour & Rental)
-            </a>
-            <a
               href="#rekomendasi"
               onClick={() => setMobileMenuOpen(false)}
               className="px-3 py-2 rounded-md hover:bg-slate-800"
@@ -164,16 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenCalcul
             </a>
           </div>
 
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-            <button
-              onClick={() => {
-                onOpenCalculator();
-                setMobileMenuOpen(false);
-              }}
-              className="text-xs text-teal-400 font-medium py-1.5 px-3 rounded bg-slate-800 hover:bg-slate-700"
-            >
-              {lang === 'id' ? 'Hitung Biaya Trip' : 'Estimate Trip Cost'}
-            </button>
+          <div className="pt-2 border-t border-slate-800 flex items-center justify-end">
             <div className="text-xs text-slate-400">
               WA: <span className="text-slate-200 font-mono">082398581997</span>
             </div>

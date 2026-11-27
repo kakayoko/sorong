@@ -20,8 +20,8 @@ export const CityTourModal: React.FC<CityTourModalProps> = ({ isOpen, onClose, l
       title: lang === 'id' ? 'Penjemputan Hotel / Bandara DEO Sorong' : 'Pickup at Hotel / Domine Eduard Osok (DEO) Airport',
       desc:
         lang === 'id'
-          ? 'Tim pemandu visitsorong.com menjemput Anda dengan kendaraan ber-AC yang nyaman. Briefing singkat perjalanan dan cek kesiapan barang bawaan.'
-          : 'visitsorong.com guide team meets you with a comfortable air-conditioned vehicle. Brief trip orientation and gear check.',
+          ? 'Tim pemandu travelerspapua.com menjemput Anda dengan kendaraan ber-AC yang nyaman. Briefing singkat perjalanan dan cek kesiapan barang bawaan.'
+          : 'travelerspapua.com guide team meets you with a comfortable air-conditioned vehicle. Brief trip orientation and gear check.',
       location: 'Bandara DEO / Hotel di Kota Sorong',
     },
     {
@@ -90,73 +90,12 @@ export const CityTourModal: React.FC<CityTourModalProps> = ({ isOpen, onClose, l
   ];
 
   const handleDownloadDoc = () => {
-    // Generate clean HTML-formatted DOC file that Microsoft Word & Google Docs open seamlessly
-    const docContent = `
-<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-<head>
-<meta charset="utf-8">
-<title>Itinerary Resmi City Tour Kota Sorong - visitsorong.com</title>
-<style>
-  body { font-family: 'Calibri', 'Arial', sans-serif; line-height: 1.6; color: #1e293b; padding: 20px; }
-  h1 { color: #0f766e; border-bottom: 2px solid #0f766e; padding-bottom: 8px; }
-  h2 { color: #0f172a; margin-top: 25px; }
-  .header-box { background: #f1f5f9; padding: 15px; border-left: 4px solid #0f766e; margin-bottom: 20px; }
-  .schedule-item { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
-  .time { font-weight: bold; color: #d97706; }
-  .location { font-size: 12px; color: #64748b; font-style: italic; }
-  .tips-box { background: #fef3c7; padding: 12px; border: 1px solid #fde68a; margin-top: 25px; border-radius: 6px; }
-  .contact-footer { margin-top: 35px; padding-top: 15px; border-top: 1px dashed #94a3b8; font-size: 13px; color: #475569; }
-</style>
-</head>
-<body>
-  <h1>ITINERARY RESMI CITY TOUR KOTA SORONG</h1>
-  <div class="header-box">
-    <strong>Operator:</strong> visitsorong.com<br>
-    <strong>Kontak WhatsApp:</strong> 082398581997<br>
-    <strong>Durasi:</strong> 1 Hari Penuh (08.30 - 19.00 WIT)<br>
-    <strong>Lokasi:</strong> Kota Sorong, Papua Barat Daya<br>
-    <strong>Layanan Tambahan:</strong> Tersedia Jasa "Teman Jalan" (Rp 150.000/hari)
-  </div>
-
-  <h2>Rundown & Jadwal Perjalanan:</h2>
-  ${itinerarySchedule
-    .map(
-      (item) => `
-    <div class="schedule-item">
-      <div class="time">${item.time}</div>
-      <h3 style="margin: 4px 0; color: #0f172a;">${item.title}</h3>
-      <div class="location">Lokasi: ${item.location}</div>
-      <p style="margin: 6px 0 0 0;">${item.desc}</p>
-    </div>
-  `
-    )
-    .join('')}
-
-  <div class="tips-box">
-    <strong>TIPS WISATA KOTA SORONG:</strong><br>
-    1. Siapkan uang tunai pecahan kecil untuk belanja di Pasar Rufei dan tiket masuk.<br>
-    2. Bawalah kamera / smartphone dengan baterai penuh untuk sesi foto di Pagoda Sapta Ratna dan Tembok Berlin.<br>
-    3. Untuk oleh-oleh Roti Abon Gulung Hawaii, belilah di siang hari agar varian rasa masih lengkap.<br>
-    4. Jika Anda bepergian sendiri, gunakan layanan <em>Teman Jalan</em> dari visitsorong.com (Tarif Rp 150.000/hari) agar perjalanan lebih aman dan menyenangkan.
-  </div>
-
-  <div class="contact-footer">
-    <strong>visitsorong.com</strong> — Platform Resmi Wisata & Pemandu Lokal Kota Sorong.<br>
-    Reservasi & Informasi: WhatsApp 082398581997 | Website: visitsorong.com
-  </div>
-</body>
-</html>
-    `;
-
-    const blob = new Blob([docContent], { type: 'application/msword;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url;
+    link.href = `/api/itinerary-doc?lang=${encodeURIComponent(lang)}`;
     link.download = `ITINERARY_CITY_TOUR_SORONG_${lang.toUpperCase()}.doc`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
   };
 
   const handlePrint = () => {
@@ -165,8 +104,8 @@ export const CityTourModal: React.FC<CityTourModalProps> = ({ isOpen, onClose, l
 
   const waBookingUrl = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
     lang === 'id'
-      ? 'Halo visitsorong.com, saya sudah membaca Itinerary City Tour Sorong dan ingin memesan paket tour ini untuk tanggal: ...'
-      : 'Hello visitsorong.com, I read the Sorong City Tour Itinerary and want to book this tour for date: ...'
+      ? 'Halo travelerspapua.com, saya sudah membaca Itinerary City Tour Sorong dan ingin memesan paket tour ini untuk tanggal: ...'
+      : 'Hello travelerspapua.com, I read the Sorong City Tour Itinerary and want to book this tour for date: ...'
   )}`;
 
   return (

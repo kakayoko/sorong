@@ -12,8 +12,8 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
 
   const waUrl = `https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(
     lang === 'id'
-      ? 'Halo visitsorong.com, saya ingin reservasi tour dan tanya informasi wisata Sorong.'
-      : 'Hello visitsorong.com, I want to book a tour and ask about Sorong tourism.'
+      ? 'Halo travelerspapua.com, saya ingin reservasi tour dan tanya informasi wisata Sorong.'
+      : 'Hello travelerspapua.com, I want to book a tour and ask about Sorong tourism.'
   )}`;
 
   return (
@@ -26,19 +26,19 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               <div className="w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shrink-0 shadow-sm border border-slate-700">
                 <img
                   src="/assets/aistudio/Gemini_Generated_Image_4hjvmh4hjvmh4hjv_e947e3ce.jpg"
-                  alt="Logo visitsorong.com"
+                  alt="Logo travelerspapua.com"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <span className="text-xl font-bold tracking-tight text-white font-['Outfit']">
-                visitsorong<span className="text-teal-400">.com</span>
+                travelerspapua<span className="text-teal-400">.com</span>
               </span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed mb-4">
               {lang === 'id'
-                ? 'Solusi terpercaya bagi wisatawan yang ingin menjelajahi Kota Sorong, observasi Cenderawasih Malasigi, jelajah kepulauan eksotis, dan layanan pendampingan Teman Jalan tanpa rasa cemas.'
-                : 'Your trusted gateway to explore Sorong City, Malasigi Birds of Paradise observation, island hopping, and welcoming Teman Jalan companionship with absolute peace of mind.'}
+                ? 'Solusi terpercaya bagi wisatawan yang ingin menjelajahi Kota Sorong, observasi Cenderawasih Malasigi, jelajah kepulauan eksotis, dan City Tour tanpa rasa cemas.'
+                : 'Your trusted gateway to explore Sorong City, Malasigi Birds of Paradise observation, island hopping, and City Tours with absolute peace of mind.'}
             </p>
             <div className="text-xs text-teal-400 font-medium">
               {lang === 'id'
@@ -56,16 +56,6 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               <li>
                 <a href="#paket-wisata" className="hover:text-white transition-colors">
                   {t.nav.packages}
-                </a>
-              </li>
-              <li>
-                <a href="#teman-jalan" className="hover:text-amber-400 transition-colors font-medium">
-                  {t.nav.temanJalan} (Rp 150rb/Hari)
-                </a>
-              </li>
-              <li>
-                <a href="#rental-mobil" className="hover:text-teal-400 transition-colors">
-                  {t.nav.transport}
                 </a>
               </li>
               <li>
@@ -138,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
-                aria-label="Instagram visitsorong.com"
+                aria-label="Instagram travelerspapua.com"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -147,14 +137,14 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
-                aria-label="YouTube Channel visitsorong.com"
+                aria-label="YouTube Channel travelerspapua.com"
               >
                 <Youtube className="w-4 h-4" />
               </a>
               <a
-                href="mailto:info@visitsorong.com"
+                href="mailto:info@travelerspapua.com"
                 className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
-                aria-label="Email info@visitsorong.com"
+                aria-label="Email info@travelerspapua.com"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -168,7 +158,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
-            © {new Date().getFullYear()} visitsorong.com. {t.footer.rights}
+            © {new Date().getFullYear()} travelerspapua.com. {t.footer.rights}
           </div>
           <div className="flex items-center gap-4">
             <span>Kota Sorong</span>
