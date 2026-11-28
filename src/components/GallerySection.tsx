@@ -63,14 +63,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang }) => {
             {t.gallery.all}
           </button>
           <button
-            onClick={() => handleSelectCategory('birding')}
+            onClick={() => handleSelectCategory('rajaampat')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-              selectedCategory === 'birding'
+              selectedCategory === 'rajaampat'
                 ? 'bg-teal-600 text-white shadow-sm'
                 : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
             }`}
           >
-            {t.gallery.birding}
+            {t.gallery.rajaampat}
           </button>
           <button
             onClick={() => handleSelectCategory('island')}
@@ -83,16 +83,6 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang }) => {
             {t.gallery.island}
           </button>
           <button
-            onClick={() => handleSelectCategory('beach')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-              selectedCategory === 'beach'
-                ? 'bg-teal-600 text-white shadow-sm'
-                : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
-            }`}
-          >
-            {t.gallery.beach}
-          </button>
-          <button
             onClick={() => handleSelectCategory('city')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
               selectedCategory === 'city'
@@ -101,6 +91,16 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ lang }) => {
             }`}
           >
             {t.gallery.city}
+          </button>
+          <button
+            onClick={() => handleSelectCategory('fishing')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+              selectedCategory === 'fishing'
+                ? 'bg-teal-600 text-white shadow-sm'
+                : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
+            }`}
+          >
+            {t.gallery.fishing}
           </button>
         </div>
 

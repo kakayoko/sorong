@@ -8,26 +8,26 @@
 
   const packages = [
     {
-      id: 'bird-watching-malasigi',
-      category: 'nature',
-      title: { id: 'Watching Bird Kampung Malasigi', en: 'Malasigi Rainforest Bird Watching' },
-      tagline: { id: 'Habitat Asli Burung Cenderawasih & Jungle Trekking', en: 'Native Habitat of Birds of Paradise' },
-      price: 2000000,
-      unit: { id: 'per orang (2H1M · min 4pax)', en: 'per person (2D1N · min 4pax)' },
-      image: '../src/assets/images/malasigi_bird_watching_1794470899489.jpg',
+      id: 'open-trip-raja-ampat',
+      category: 'rajaampat',
+      title: { id: '1. Open Trip Raja Ampat', en: '1. Raja Ampat Open Trip' },
+      tagline: { id: 'Piaynemo, Telaga Bintang, Pasir Timbul & Arborek', en: 'Piaynemo, Star Lagoon, Pasir Timbul & Arborek' },
+      price: 1750000,
+      unit: { id: 'per orang (Speedboat PP)', en: 'per person (Speedboat Round-Trip)' },
+      image: '../src/assets/images/raja_ampat_piaynemo_1795791484928.jpg',
       desc: {
-        id: 'Observasi langsung Burung Cenderawasih Merah & Wilson di Lembah Klasow bersama tetua adat Malasigi dan menginap di Eco-Lodge.',
-        en: 'Observe Red Bird of Paradise & Wilson’s Bird of Paradise in Klasow Valley with indigenous trackers and stay at an eco-lodge.',
+        id: 'Jelajahi gugusan karst Piaynemo, Telaga Bintang, Pasir Timbul, dan spot snorkeling Arborek berangkat langsung dari Pelabuhan Sorong.',
+        en: 'Explore Piaynemo karst islands, Star Lagoon, Pasir Timbul sandbar, and Arborek snorkeling departing straight from Sorong Harbor.',
       },
       highlights: {
-        id: ['Observasi Cenderawasih saat fajar', 'Menginap 1 malam Eco-Lodge Malasigi', 'Paket > 2 hari bisa request WA 082398581997'],
-        en: ['Dawn Bird of Paradise display', '1-night Malasigi Eco-Lodge stay', 'Tours > 2 days available via WA 082398581997'],
+        id: ['Puncak Karst Piaynemo & Telaga Bintang', 'Pasir Timbul & Snorkeling Yenbuba/Arborek', 'Tersedia paket menginap 3H2M via WA 082398581997'],
+        en: ['Piaynemo Viewpoint & Star Lagoon', 'Pasir Timbul & Yenbuba/Arborek Snorkeling', '3D2N overnight options via WA 082398581997'],
       },
     },
     {
       id: 'sorong-kepulauan',
       category: 'island',
-      title: { id: 'Sorong Kepulauan (Hopping Island)', en: 'Sorong Island Hopping & Snorkeling' },
+      title: { id: '2. Sorong Kepulauan / Hopping Island', en: '2. Sorong Islands / Island Hopping' },
       tagline: { id: 'Pulau Doom, Pulau Soop, Pulau Jefman & Pulau Um', en: 'Doom, Soop, Jefman & Um Islands' },
       price: 200000,
       unit: { id: 'per pax (min 10pax)', en: 'per pax (min 10pax)' },
@@ -42,26 +42,9 @@
       },
     },
     {
-      id: 'pantai-sorong',
-      category: 'beach',
-      title: { id: 'Pantai dan Nongkrong + Foto Drone', en: 'Sorong Beaches, Hangout & Drone' },
-      tagline: { id: 'Tanjung Kaisarea, Tanjung Kasuari & Pantai Malaumkarta', en: 'Tanjung Kaisarea, Kasuari & Malaumkarta' },
-      price: 350000,
-      unit: { id: 'per orang (Termasuk Drone)', en: 'per person (Includes Drone)' },
-      image: '../src/assets/images/hero_sorong_islands_1794470898445.jpg',
-      desc: {
-        id: 'Santai di pantai pasir putih, hangout menikmati kelapa muda, dan sesi foto-foto pakai drone profesional.',
-        en: 'Relax on white sandy beaches, enjoy fresh coconuts, and capture aerial drone photography.',
-      },
-      highlights: {
-        id: ['Tanjung Kaisarea, Kasuari & Malaumkarta', 'Dokumentasi foto & video Drone profesional', 'Sunset Samudera Pasifik'],
-        en: ['Tanjung Kaisarea, Kasuari & Malaumkarta', 'Professional aerial Drone documentation', 'Pacific Ocean sunset'],
-      },
-    },
-    {
       id: 'city-tour-sorong',
       category: 'city',
-      title: { id: 'City Tour Sorong + Dokumentasi', en: 'Sorong City Tour + Documentation' },
+      title: { id: '3. City Tour Sorong + Dokumentasi', en: '3. Sorong City Tour + Documentation' },
       tagline: { id: 'Pagoda Sapta Ratna, Tembok Berlin, Pasar Rufei & Abon Hawaii', en: 'Sapta Ratna, Berlin Wall, Rufei Market & Hawaii Rolls' },
       price: 250000,
       unit: { id: 'per orang (File Itinerary .DOC)', en: 'per person (.DOC Itinerary)' },
@@ -76,6 +59,23 @@
         en: ['Sapta Ratna Pagoda & Sorong Monument', 'Hawaii Beef Rolls & Rufei Market', 'Downloadable .doc itinerary'],
       },
     },
+    {
+      id: 'fun-fishing-mancing',
+      category: 'fishing',
+      title: { id: '4. Fun Fishing / Mancing', en: '4. Fun Fishing / Sea Angling' },
+      tagline: { id: 'Spot Karang Pulau Soop, Jefman & Selat Dampier', en: 'Coral Reefs of Soop, Jefman & Dampier Strait' },
+      price: 450000,
+      unit: { id: 'per orang (Half / Full Day)', en: 'per person (Half / Full Day)' },
+      image: '../src/assets/images/sorong_fun_fishing_1795791486142.jpg',
+      desc: {
+        id: 'Seru-seruan mancing ikan karang segar di perairan Sorong bersama kapten lokal, lengkap dengan perahu, umpan, dan opsi bakar ikan di pulau.',
+        en: 'Enjoy reef fishing in clear Sorong waters with a local captain, including boat, fresh bait, and optional beachfront fish BBQ.',
+      },
+      highlights: {
+        id: ['Spot kakap merah, kerapu & kuwe', 'Perahu, kapten lokal & umpan segar', 'Opsi bakar ikan segar langsung di pantai'],
+        en: ['Red snapper, grouper & trevally spots', 'Boat, local captain & fresh bait', 'Optional fresh beachfront fish BBQ'],
+      },
+    },
   ];
 
   const recommendations = [
@@ -88,22 +88,23 @@
   ];
 
   const galleryItems = [
+    { title: 'Puncak Karst Piaynemo Raja Ampat', loc: 'Piaynemo & Telaga Bintang', img: '../src/assets/images/raja_ampat_piaynemo_1795791484928.jpg', cap: 'Gugusan pulau batu kapur dan laguna toska Raja Ampat.' },
     { title: 'Kepulauan Sorong dari Udara', loc: 'Pulau Doom & Soop', img: '../src/assets/images/hero_sorong_islands_1794470898445.jpg', cap: 'Gugusan pulau eksotis di depan Kota Sorong.' },
-    { title: 'Cenderawasih Merah Malasigi', loc: 'Hutan Kampung Malasigi', img: '../src/assets/images/malasigi_bird_watching_1794470899489.jpg', cap: 'Pesona burung surga di kanopi Lembah Klasow.' },
     { title: 'Snorkeling Pulau Um', loc: 'Pulau Um & Jefman', img: '../src/assets/images/sorong_island_snorkeling_1794470900283.jpg', cap: 'Terumbu karang alami di perairan Sorong.' },
     { title: 'City Tour & Dokumentasi Sorong', loc: 'Tanjung Kasuari & Kota Sorong', img: '../src/assets/images/teman_jalan_sorong_1794470899954.jpg', cap: 'Jelajah sudut ikonik bersama pemandu travelerspapua.com.' },
+    { title: 'Fun Fishing / Mancing Sorong', loc: 'Selat Dampier & Pulau Soop', img: '../src/assets/images/sorong_fun_fishing_1795791486142.jpg', cap: 'Serunya mancing ikan karang segar bersama kapten lokal.' },
   ];
 
   const guides = [
-    { name: 'Octovianus Kambu', role: 'Ketua Pemandu & Tracker Hutan Malasigi', exp: '9 Tahun Pengalaman', bio: 'Putra asli suku Moi yang membimbing observasi Cenderawasih dan ekologi Klasow.' },
-    { name: 'Yohanis "Anis" Mayor', role: 'Koordinator City Tour & Navigator Lokal', exp: '6 Tahun Pengalaman', bio: 'Pemandu ramah yang siap memandu wisata sejarah, kuliner khas, dan dokumentasi di Sorong.' },
-    { name: 'Mikael Wanma', role: 'Pemandu Bahari & Pilot Drone', exp: '7 Tahun Pengalaman', bio: 'Ahli navigasi bahari Sorong Kepulauan dan sinematografi drone profesional.' },
+    { name: 'Octovianus Kambu', role: 'Koordinator Open Trip Raja Ampat & Navigator Laut', exp: '9 Tahun Pengalaman', bio: 'Memandu rute Piaynemo, Telaga Bintang, Pasir Timbul & Arborek dengan aman dan nyaman.' },
+    { name: 'Yohanis "Anis" Mayor', role: 'Koordinator City Tour & Dokumentasi Lokal', exp: '6 Tahun Pengalaman', bio: 'Pemandu ramah yang siap memandu wisata sejarah, kuliner khas, dan dokumentasi di Sorong.' },
+    { name: 'Mikael Wanma', role: 'Pemandu Hopping Island & Kapten Fun Fishing', exp: '7 Tahun Pengalaman', bio: 'Ahli navigasi bahari Sorong Kepulauan dan titik spot mancing karang Selat Dampier.' },
   ];
 
   const defaultReviews = [
     { name: 'Dimas Wicaksono', origin: 'Jakarta', pkg: 'City Tour Sorong + Dokumentasi', rating: 5, comment: 'Pelayanan travelerspapua.com sangat ramah, dibantu kulineran papeda dan dokumentasi keren!' },
-    { name: 'Sarah & Liam', origin: 'Melbourne', pkg: 'Watching Bird Malasigi (2H1M)', rating: 5, comment: 'Saw the Red Bird of Paradise within 40 minutes of hiking. Amazing local trackers!' },
-    { name: 'Ratna Kusuma', origin: 'Surabaya', pkg: 'Sorong Kepulauan (Doom & Um)', rating: 5, comment: 'Rombongan kantor kami puas banget snorkeling di Pulau Um dan naik becak di Pulau Doom.' },
+    { name: 'Sarah & Liam', origin: 'Melbourne', pkg: 'Open Trip Raja Ampat', rating: 5, comment: 'Seamless Open Trip Raja Ampat from Sorong! Piaynemo and Yenbuba snorkeling were unforgettable.' },
+    { name: 'Hendra Wijaya', origin: 'Makassar', pkg: 'Fun Fishing / Mancing', rating: 5, comment: 'Spot mancing karang di Pulau Soop & Jefman gacor banget, langsung bakar ikan segar di pantai!' },
   ];
 
   let reviews = [];
@@ -125,10 +126,10 @@
 
     const tabs = [
       { id: 'all', label: currentLang === 'id' ? 'Semua Paket' : 'All Packages' },
-      { id: 'nature', label: 'Watching Bird Malasigi' },
-      { id: 'island', label: 'Sorong Kepulauan / Hopping Island' },
-      { id: 'beach', label: 'Pantai dan Nongkrong' },
-      { id: 'city', label: 'City Tour Sorong + Dokumentasi' },
+      { id: 'rajaampat', label: '1. Open Trip Raja Ampat' },
+      { id: 'island', label: '2. Sorong Kepulauan / Hopping Island' },
+      { id: 'city', label: '3. City Tour' },
+      { id: 'fishing', label: '4. Fun Fishing / Mancing' },
     ];
 
     filterBar.replaceChildren();

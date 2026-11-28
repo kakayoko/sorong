@@ -8,7 +8,7 @@ export interface TourPackage {
   priceUnit: { id: string; en: string };
   minPax?: number;
   duration: { id: string; en: string };
-  category: 'nature' | 'island' | 'beach' | 'city';
+  category: 'rajaampat' | 'island' | 'city' | 'fishing';
   image: string;
   highlights: { id: string[]; en: string[] };
   description: { id: string; en: string };
@@ -33,7 +33,7 @@ export interface RecommendationItem {
 export interface GalleryItem {
   id: string;
   title: { id: string; en: string };
-  category: 'birding' | 'island' | 'beach' | 'city';
+  category: 'rajaampat' | 'island' | 'city' | 'fishing';
   location: string;
   image: string;
   caption: { id: string; en: string };

@@ -350,17 +350,17 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
                       onChange={(e) => setFormData({ ...formData, packageTaken: e.target.value })}
                       className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white focus:border-teal-500 focus:outline-none"
                     >
+                      <option value="Open Trip Raja Ampat">
+                        {lang === 'id' ? '1. Open Trip Raja Ampat' : '1. Raja Ampat Open Trip'}
+                      </option>
+                      <option value="Sorong Kepulauan / Hopping Island">
+                        {lang === 'id' ? '2. Sorong Kepulauan / Hopping Island' : '2. Sorong Island Hopping'}
+                      </option>
                       <option value="City Tour Sorong + Dokumentasi">
-                        {lang === 'id' ? 'City Tour Sorong + Dokumentasi' : 'City Tour Sorong + Documentation'}
+                        {lang === 'id' ? '3. City Tour Sorong + Dokumentasi' : '3. Sorong City Tour + Documentation'}
                       </option>
-                      <option value="Watching Bird Kampung Malasigi (2H1M)">
-                        {lang === 'id' ? 'Watching Bird Kampung Malasigi (2H1M)' : 'Malasigi Bird Watching (2D1N)'}
-                      </option>
-                      <option value="Sorong Kepulauan (Doom & Um Snorkeling)">
-                        {lang === 'id' ? 'Sorong Kepulauan (Doom & Um Snorkeling)' : 'Sorong Island Hopping & Snorkeling'}
-                      </option>
-                      <option value="Pantai Sorong & Sunset Drone">
-                        {lang === 'id' ? 'Pantai Sorong & Sunset Drone' : 'Sorong Beach & Sunset Drone'}
+                      <option value="Fun Fishing / Mancing">
+                        {lang === 'id' ? '4. Fun Fishing / Mancing' : '4. Fun Fishing / Sea Angling'}
                       </option>
                     </select>
                   </div>

@@ -90,14 +90,14 @@ export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <a
               href="#paket-wisata"
-              onClick={() => onSelectCategory('nature')}
+              onClick={() => onSelectCategory('rajaampat')}
               className="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50 hover:bg-slate-800/80 text-left transition-all group"
             >
               <span className="block text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                1. Watching Bird
+                1. Open Trip Raja Ampat
               </span>
               <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
-                {t.quickPlanner.optNature}
+                {t.quickPlanner.optRajaAmpat}
               </span>
             </a>
 
@@ -116,27 +116,27 @@ export const Hero: React.FC<HeroProps> = ({ lang, onSelectCategory }) => {
 
             <a
               href="#paket-wisata"
-              onClick={() => onSelectCategory('beach')}
+              onClick={() => onSelectCategory('city')}
               className="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50 hover:bg-slate-800/80 text-left transition-all group"
             >
               <span className="block text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                3. Pantai dan Nongkrong
+                3. City Tour
               </span>
               <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
-                {t.quickPlanner.optBeach}
+                {t.quickPlanner.optCity}
               </span>
             </a>
 
             <a
               href="#paket-wisata"
-              onClick={() => onSelectCategory('city')}
+              onClick={() => onSelectCategory('fishing')}
               className="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50 hover:bg-slate-800/80 text-left transition-all group"
             >
               <span className="block text-xs font-bold text-teal-400 group-hover:text-teal-300">
-                4. City Tour Sorong + Dokumentasi
+                4. Fun Fishing / Mancing
               </span>
               <span className="text-[11px] text-slate-300 block mt-1 leading-snug">
-                {t.quickPlanner.optCity}
+                {t.quickPlanner.optFishing}
               </span>
             </a>
           </div>

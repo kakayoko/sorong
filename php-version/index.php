@@ -77,21 +77,21 @@ $reviews = loadPhpReviews($defaultReviews);
           <div class="text-xs font-semibold text-teal-400 uppercase tracking-wider"><?= e($t['qpTitle']) ?></div>
           <p class="text-xs text-slate-400 mt-0.5 mb-4"><?= e($t['qpSubtitle']) ?></p>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <a href="#paket-wisata" data-php-filter="nature" class="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50">
-              <span class="block text-xs font-bold text-teal-400">1. Watching Bird</span>
-              <span class="text-[11px] text-slate-300 block mt-1">Kampung Malasigi &amp; Hutan Klasow</span>
+            <a href="#paket-wisata" data-php-filter="rajaampat" class="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50">
+              <span class="block text-xs font-bold text-teal-400">1. Open Trip Raja Ampat</span>
+              <span class="text-[11px] text-slate-300 block mt-1">Piaynemo, Telaga Bintang &amp; Pasir Timbul</span>
             </a>
             <a href="#paket-wisata" data-php-filter="island" class="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50">
               <span class="block text-xs font-bold text-teal-400">2. Sorong Kepulauan / Hopping Island</span>
               <span class="text-[11px] text-slate-300 block mt-1">Doom, Soop, Jefman &amp; Um</span>
             </a>
-            <a href="#paket-wisata" data-php-filter="beach" class="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50">
-              <span class="block text-xs font-bold text-teal-400">3. Pantai dan Nongkrong</span>
-              <span class="text-[11px] text-slate-300 block mt-1">Kaisarea, Kasuari &amp; Foto Drone</span>
-            </a>
             <a href="#paket-wisata" data-php-filter="city" class="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50">
-              <span class="block text-xs font-bold text-teal-400">4. City Tour Sorong + Dokumentasi</span>
-              <span class="text-[11px] text-slate-300 block mt-1">Download Itinerary .DOC</span>
+              <span class="block text-xs font-bold text-teal-400">3. City Tour</span>
+              <span class="text-[11px] text-slate-300 block mt-1">City Tour Sorong + Download Itinerary .DOC</span>
+            </a>
+            <a href="#paket-wisata" data-php-filter="fishing" class="p-3 rounded-lg border border-slate-800 bg-slate-950/60 hover:border-teal-500/50">
+              <span class="block text-xs font-bold text-teal-400">4. Fun Fishing / Mancing</span>
+              <span class="text-[11px] text-slate-300 block mt-1">Spot Karang Sorong &amp; Selat Dampier</span>
             </a>
           </div>
         </div>
@@ -196,10 +196,10 @@ $reviews = loadPhpReviews($defaultReviews);
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <select name="packageTaken" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
-              <option value="City Tour Sorong + Dokumentasi">City Tour Sorong + Dokumentasi</option>
-              <option value="Watching Bird Kampung Malasigi (2H1M)">Watching Bird Kampung Malasigi (2H1M)</option>
-              <option value="Sorong Kepulauan (Doom &amp; Um Snorkeling)">Sorong Kepulauan (Doom &amp; Um Snorkeling)</option>
-              <option value="Pantai &amp; Nongkrong + Foto Drone">Pantai &amp; Nongkrong + Foto Drone</option>
+              <option value="Open Trip Raja Ampat">1. Open Trip Raja Ampat</option>
+              <option value="Sorong Kepulauan / Hopping Island">2. Sorong Kepulauan / Hopping Island</option>
+              <option value="City Tour Sorong + Dokumentasi">3. City Tour Sorong + Dokumentasi</option>
+              <option value="Fun Fishing / Mancing">4. Fun Fishing / Mancing</option>
             </select>
             <select name="rating" class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white">
               <option value="5">5 Bintang</option>

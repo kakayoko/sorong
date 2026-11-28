@@ -91,14 +91,14 @@ export const PackageList: React.FC<PackageListProps> = ({
             {lang === 'id' ? 'Semua Paket' : 'All Packages'}
           </button>
           <button
-            onClick={() => onSelectCategory('nature')}
+            onClick={() => onSelectCategory('rajaampat')}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors ${
-              selectedCategory === 'nature'
+              selectedCategory === 'rajaampat'
                 ? 'bg-teal-600 text-white shadow-sm'
                 : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
             }`}
           >
-            {lang === 'id' ? 'Bird Watching Malasigi' : 'Malasigi Birding'}
+            {lang === 'id' ? '1. Open Trip Raja Ampat' : '1. Raja Ampat Open Trip'}
           </button>
           <button
             onClick={() => onSelectCategory('island')}
@@ -108,17 +108,7 @@ export const PackageList: React.FC<PackageListProps> = ({
                 : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
             }`}
           >
-            {lang === 'id' ? 'Sorong Kepulauan (Doom & Um)' : 'Islands & Snorkeling'}
-          </button>
-          <button
-            onClick={() => onSelectCategory('beach')}
-            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors ${
-              selectedCategory === 'beach'
-                ? 'bg-teal-600 text-white shadow-sm'
-                : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
-            }`}
-          >
-            {lang === 'id' ? 'Pantai Sorong & Drone' : 'Beaches & Drone'}
+            {lang === 'id' ? '2. Sorong Kepulauan / Hopping Island' : '2. Sorong Island Hopping'}
           </button>
           <button
             onClick={() => onSelectCategory('city')}
@@ -128,7 +118,17 @@ export const PackageList: React.FC<PackageListProps> = ({
                 : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
             }`}
           >
-            {lang === 'id' ? 'City Tour Sorong' : 'City Tour Itinerary'}
+            {lang === 'id' ? '3. City Tour' : '3. City Tour'}
+          </button>
+          <button
+            onClick={() => onSelectCategory('fishing')}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+              selectedCategory === 'fishing'
+                ? 'bg-teal-600 text-white shadow-sm'
+                : 'bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700'
+            }`}
+          >
+            {lang === 'id' ? '4. Fun Fishing / Mancing' : '4. Fun Fishing / Angling'}
           </button>
         </div>
 
